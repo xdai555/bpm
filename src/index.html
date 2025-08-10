@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="专业的跑步和骑行节拍生成器，支持60-220 BPM调节，帮助您保持最佳运动节奏。适用于跑步训练、骑行训练，提升运动表现。">
+    <meta name="keywords" content="节拍器,跑步步频,骑行踏频,BPM,运动节奏,训练工具,跑步训练,骑行训练,步频调节">
+    <meta name="author" content="节拍生成器">
+    <meta name="robots" content="index, follow">
+    <title>节拍生成器 - 跑步骑行节奏训练工具 | BPM调节器</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>节拍生成器 - 提升您的运动表现</h1>
+        </header>
+        
+        <section class="description" aria-labelledby="app-description">
+            <h2 id="app-description" class="sr-only">应用介绍</h2>
+            <p>这是一款专业的节拍生成器工具，专为跑步和骑行爱好者设计，帮助您维持理想的运动节奏。通过精确的BPM调节功能，您可以根据个人需求自定义节拍速度，或从预设的跑步和骑行节拍中快速选择。无论是初学者还是专业运动员，都能通过本工具提升训练效果。</p>
+        </section>
+        
+        <section class="bpm-control" aria-labelledby="bpm-control-heading">
+            <h2 id="bpm-control-heading" class="sr-only">节拍控制</h2>
+            <label for="bpm">节拍速度</label>
+            <input type="range" id="bpm" min="60" max="220" value="180" 
+                   aria-describedby="bpm-value bpm-description" 
+                   aria-label="调整节拍速度">
+            <div id="bpm-description" class="sr-only">当前节拍速度范围：60到220 BPM</div>
+            <div class="bpm-display">
+                <button id="decrease-bpm" class="bpm-adjust-btn" aria-label="减少5 BPM" title="减少5 BPM">-</button>
+                <span id="bpm-value" aria-live="polite" aria-atomic="true">180 BPM</span>
+                <button id="increase-bpm" class="bpm-adjust-btn" aria-label="增加5 BPM" title="增加5 BPM">+</button>
+            </div>
+        </section>
+
+        <section class="playback-control" aria-labelledby="playback-heading">
+            <h2 id="playback-heading">播放控制</h2>
+            <button class="play-btn" id="play-btn" aria-pressed="false" title="开始或停止节拍">
+                开始
+            </button>
+        </section>
+
+        <section class="presets-section" aria-labelledby="running-presets-heading">
+            <h3 id="running-presets-heading">🏃 跑步步频</h3>
+            <div class="presets" id="running-presets" role="group" aria-label="跑步节拍预设"></div>
+        </section>
+        
+        <section class="presets-section" aria-labelledby="cycling-presets-heading">
+            <h3 id="cycling-presets-heading">🚴 骑行踏频</h3>
+            <div class="presets" id="cycling-presets" role="group" aria-label="骑行节拍预设"></div>
+        </section>
+
+        <section class="sound-section" aria-labelledby="sound-options-heading">
+            <h3 id="sound-options-heading">🔊 声音类型</h3>
+            <div class="sound-options" role="radiogroup" aria-label="声音类型选择">
+                <button class="sound-btn active" data-sound="sine" role="radio" aria-checked="true" title="纯净正弦波音色">纯净</button>
+                <button class="sound-btn" data-sound="square" role="radio" aria-checked="false" title="空心方波音色">空心</button>
+                <button class="sound-btn" data-sound="triangle" role="radio" aria-checked="false" title="温暖三角波音色">温暖</button>
+                <button class="sound-btn" data-sound="sawtooth" role="radio" aria-checked="false" title="明亮锯齿波音色">明亮</button>
+            </div>
+        </section>
+        
+        <section class="tips" aria-labelledby="tips-heading">
+            <h2 id="tips-heading" class="sr-only">运动建议</h2>
+            <article>
+                <h3>🏃 跑步建议</h3>
+                <p>专业运动研究表明，每分钟180步(BPM)是长距离跑步的黄金步频标准，有助于提高跑步经济性并减少受伤风险。初学者建议从150-160 BPM开始，进阶跑者可逐步提升至170-180 BPM，而专业运动员甚至可达185 BPM以上。</p>
+            </article>
+            
+            <article>
+                <h3>🚴 骑行建议</h3>
+                <p>根据专业骑行训练理论，新手建议从80-90 RPM起步，逐步提升至职业车手常用的90-100 RPM。在平路骑行时可保持90 RPM的踏频，爬坡时可适当降低至70-80 RPM以减轻腿部压力。</p>
+            </article>
+        </section>
+    </main>
+    
+    <script src="js/main.js"></script>
+</body>
+</html>
